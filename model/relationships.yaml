@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schemas/relationships.schema.json
+relationships:
+  # Business Layer
+  - source: bus_service_ordering
+    target: bus_actor_customer
+    type: Serving
+    label: bedient
+
+  - source: bus_proc_order_processing
+    target: bus_service_ordering
+    type: Realization
+    label: realisiert
+
+  - source: bus_proc_order_processing
+    target: bus_obj_order
+    type: Access
+    accessType: ReadWrite
+    label: bearbeitet
+
+  # Application -> Business
+  - source: app_svc_order_api
+    target: bus_proc_order_processing
+    type: Serving
+    label: unterstützt
+
+  - source: app_data_order_db
+    target: bus_obj_order
+    type: Realization
+    label: bildet ab
+
+  # Application Layer
+  - source: app_order_service
+    target: app_svc_order_api
+    type: Realization
+    label: realisiert
+
+  - source: app_order_service
+    target: app_api_gateway
+    type: Composition
+    label: exponiert
+
+  - source: app_api_gateway
+    target: app_webshop_ui
+    type: Serving
+    label: stellt API bereit
+
+  - source: app_order_service
+    target: app_payment_service
+    type: Triggering
+    label: löst Zahlung aus
+
+  - source: app_order_service
+    target: app_data_order_db
+    type: Access
+    accessType: ReadWrite
+    label: liest/schreibt
+
+  # Technology -> Application
+  - source: tech_node_k8s
+    target: app_order_service
+    type: Serving
+    label: betreibt
+
+  - source: tech_node_k8s
+    target: app_payment_service
+    type: Serving
+    label: betreibt
+
+  - source: tech_svc_db
+    target: app_order_service
+    type: Serving
+    label: stellt DB bereit
+
+  # Technology Layer
+  - source: tech_node_db_server
+    target: tech_sw_postgres
+    type: Assignment
+    label: führt aus
+
+  - source: tech_sw_postgres
+    target: tech_svc_db
+    type: Realization
+    label: realisiert
+
+  - source: tech_artifact_order_img
+    target: app_order_service
+    type: Realization
+    label: paketiert
+
+  - source: tech_node_k8s
+    target: tech_artifact_order_img
+    type: Assignment
+    label: deployt

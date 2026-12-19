@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schemas/view.schema.json
+id: application-cooperation
+name: Application Cooperation View
+viewpoint: Application Cooperation
+description: Zusammenspiel der Applikationskomponenten, Schnittstellen und Datenobjekte.
+direction: left-to-right
+group_by_layer: false
+elements:
+  - app_webshop_ui
+  - app_api_gateway
+  - app_order_service
+  - app_payment_service
+  - app_svc_order_api
+  - app_data_order_db

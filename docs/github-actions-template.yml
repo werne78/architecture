@@ -1,0 +1,42 @@
+# Vorlage für eine spätere GitHub-Actions-Pipeline (noch nicht aktiv).
+# Zur Aktivierung diese Datei nach `.github/workflows/archimate.yml` kopieren.
+
+name: ArchiMate Model Build & Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Java einrichten (für PlantUML-Rendering)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Python-Abhängigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Validieren, Diagramme (SVG/PNG) und Open Exchange XML erzeugen
+        run: python tools/cli.py build --formats svg png --download-plantuml
+
+      - name: Artefakte (Diagramme & Innovator XML) bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: archimate-artifacts
+          path: |
+            generated/diagrams/
+            generated/export/archimate-model.xml

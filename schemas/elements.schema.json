@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/archimate-poc/elements.schema.json",
+  "title": "ArchiMate Elements File",
+  "description": "Definiert ArchiMate 3.2 Elemente eines Layers oder einer Domäne.",
+  "type": "object",
+  "required": ["elements"],
+  "additionalProperties": false,
+  "properties": {
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_\\-]{2,63}$",
+            "description": "Eindeutige, sprechende ID (nur Kleinbuchstaben, Ziffern, _ oder -)."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anzeigename des ArchiMate-Elements."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Stakeholder",
+              "Driver",
+              "Assessment",
+              "Goal",
+              "Outcome",
+              "Principle",
+              "Requirement",
+              "Constraint",
+              "Resource",
+              "Capability",
+              "ValueStream",
+              "CourseOfAction",
+              "BusinessActor",
+              "BusinessRole",
+              "BusinessCollaboration",
+              "BusinessInterface",
+              "BusinessProcess",
+              "BusinessFunction",
+              "BusinessInteraction",
+              "BusinessEvent",
+              "BusinessService",
+              "BusinessObject",
+              "Contract",
+              "Representation",
+              "Product",
+              "ApplicationComponent",
+              "ApplicationCollaboration",
+              "ApplicationInterface",
+              "ApplicationFunction",
+              "ApplicationInteraction",
+              "ApplicationProcess",
+              "ApplicationEvent",
+              "ApplicationService",
+              "DataObject",
+              "Node",
+              "Device",
+              "SystemSoftware",
+              "TechnologyCollaboration",
+              "TechnologyInterface",
+              "Path",
+              "CommunicationNetwork",
+              "TechnologyFunction",
+              "TechnologyProcess",
+              "TechnologyInteraction",
+              "TechnologyEvent",
+              "TechnologyService",
+              "Artifact",
+              "Grouping",
+              "Location"
+            ],
+            "description": "Offizieller ArchiMate 3.2 Elementtyp (kompatibel mit Open Exchange Format)."
+          },
+          "description": {
+            "type": "string",
+            "description": "Fachliche oder technische Beschreibung des Elements."
+          },
+          "properties": {
+            "type": "object",
+            "description": "Beliebige Key-Value-Metadaten (z. B. owner, lifecycle, criticality).",
+            "additionalProperties": {
+              "type": ["string", "number", "boolean"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

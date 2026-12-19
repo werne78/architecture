@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/archimate-poc/view.schema.json",
+  "title": "ArchiMate View Definition",
+  "description": "Definiert eine ArchiMate-Sicht (View / Viewpoint) zur Diagrammgenerierung.",
+  "type": "object",
+  "required": ["id", "name", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_\\-]{2,63}$",
+      "description": "Eindeutige ID der View (bestimmt den Dateinamen der generierten Grafik)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Titel des Diagramms."
+    },
+    "viewpoint": {
+      "type": "string",
+      "description": "ArchiMate Viewpoint (z. B. Layered, Application Cooperation, Technology Usage)."
+    },
+    "description": {
+      "type": "string",
+      "description": "Kurzbeschreibung des Zwecks dieser Sicht."
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["top-to-bottom", "left-to-right"],
+      "default": "top-to-bottom",
+      "description": "Bevorzugte Layout-Richtung im generierten Diagramm."
+    },
+    "group_by_layer": {
+      "type": "boolean",
+      "default": false,
+      "description": "Gruppiert Elemente optisch nach ArchiMate-Layer (z. B. für Layered Views)."
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_\\-]{2,63}$"
+      },
+      "description": "Liste der Element-IDs, die in diesem Diagramm erscheinen sollen."
+    },
+    "relationship_types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "Composition",
+          "Aggregation",
+          "Assignment",
+          "Realization",
+          "Serving",
+          "Access",
+          "Influence",
+          "Triggering",
+          "Flow",
+          "Specialization",
+          "Association"
+        ]
+      },
+      "description": "Optionaler Filter: zeigt nur Beziehungen dieser Typen an. Fehlt das Feld, werden alle passenden Beziehungen gezeigt."
+    }
+  }
+}

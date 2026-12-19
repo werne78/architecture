@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/elements.schema.json
+elements:
+  - id: bus_actor_customer
+    name: Kunde
+    type: BusinessActor
+    description: Endkunde, der Bestellungen über den Webshop aufgibt.
+    properties:
+      domain: Vertrieb
+
+  - id: bus_service_ordering
+    name: Bestellservice
+    type: BusinessService
+    description: Fachlicher Service zur Annahme und Abwicklung von Kundenbestellungen.
+    properties:
+      domain: Vertrieb
+      criticality: Hoch
+
+  - id: bus_proc_order_processing
+    name: Bestellabwicklung
+    type: BusinessProcess
+    description: Durchgängiger Geschäftsprozess von der Erfassung bis zur Rechnungsstellung.
+    properties:
+      domain: Auftragsmanagement
+      owner: Fachbereich Operations
+
+  - id: bus_obj_order
+    name: Kundenauftrag
+    type: BusinessObject
+    description: Fachliches Geschäftsobjekt einer Kundenbestellung.
+    properties:
+      domain: Auftragsmanagement

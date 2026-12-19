@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schemas/view.schema.json
+id: layered-overview
+name: Bestellplattform – Layered Overview
+viewpoint: Layered
+description: Schichtenübergreifende Gesamtsicht von Business über Application bis Technology.
+direction: top-to-bottom
+group_by_layer: true
+elements:
+  - bus_actor_customer
+  - bus_service_ordering
+  - bus_proc_order_processing
+  - app_svc_order_api
+  - app_webshop_ui
+  - app_api_gateway
+  - app_order_service
+  - app_payment_service
+  - tech_node_k8s
+  - tech_svc_db
+  - tech_sw_postgres
+  - tech_node_db_server

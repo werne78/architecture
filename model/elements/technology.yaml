@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../schemas/elements.schema.json
+elements:
+  - id: tech_node_k8s
+    name: Kubernetes Cluster
+    type: Node
+    description: Container-Orchestrierungsplattform für produktive Microservices.
+    properties:
+      environment: Production
+      region: eu-central-1
+
+  - id: tech_node_db_server
+    name: Managed PostgreSQL
+    type: Node
+    description: Hochverfügbarer relationaler Datenbank-Cluster.
+    properties:
+      environment: Production
+      region: eu-central-1
+
+  - id: tech_sw_postgres
+    name: PostgreSQL 16
+    type: SystemSoftware
+    description: Relationales DBMS zur Speicherung der Auftragsdaten.
+    properties:
+      lifecycle: Production
+
+  - id: tech_svc_db
+    name: SQL Database Service
+    type: TechnologyService
+    description: Transaktionaler Datenbank-Service für Applikationskomponenten.
+
+  - id: tech_artifact_order_img
+    name: order-service Container Image
+    type: Artifact
+    description: Versioniertes OCI-Container-Image des Order Service.

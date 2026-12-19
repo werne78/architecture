@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/archimate-poc/relationships.schema.json",
+  "title": "ArchiMate Relationships File",
+  "description": "Definiert ArchiMate 3.2 Beziehungen zwischen Elementen.",
+  "type": "object",
+  "required": ["relationships"],
+  "additionalProperties": false,
+  "properties": {
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_\\-]{2,63}$",
+            "description": "Optionale eindeutige ID der Beziehung (wird sonst deterministisch erzeugt)."
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_\\-]{2,63}$",
+            "description": "ID des Quell-Elements."
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_\\-]{2,63}$",
+            "description": "ID des Ziel-Elements."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Composition",
+              "Aggregation",
+              "Assignment",
+              "Realization",
+              "Serving",
+              "Access",
+              "Influence",
+              "Triggering",
+              "Flow",
+              "Specialization",
+              "Association"
+            ],
+            "description": "Offizieller ArchiMate 3.2 Beziehungstyp."
+          },
+          "label": {
+            "type": "string",
+            "description": "Optionale Beschriftung der Beziehung im Diagramm."
+          },
+          "accessType": {
+            "type": "string",
+            "enum": ["Access", "Read", "Write", "ReadWrite"],
+            "description": "Nur relevant für Access-Beziehungen (Open Exchange Format)."
+          },
+          "description": {
+            "type": "string",
+            "description": "Optionale Dokumentation zur Beziehung."
+          }
+        }
+      }
+    }
+  }
+}

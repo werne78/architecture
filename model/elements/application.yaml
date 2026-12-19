@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../schemas/elements.schema.json
+elements:
+  - id: app_webshop_ui
+    name: Webshop Frontend
+    type: ApplicationComponent
+    description: Single-Page-Webanwendung für Kundenbestellungen.
+    properties:
+      owner: Team Storefront
+      lifecycle: Production
+      technology_stack: TypeScript / React
+
+  - id: app_api_gateway
+    name: API Gateway
+    type: ApplicationInterface
+    description: Zentrale REST-Schnittstelle mit Authentifizierung und Rate-Limiting.
+    properties:
+      owner: Team Platform
+      lifecycle: Production
+
+  - id: app_order_service
+    name: Order Service
+    type: ApplicationComponent
+    description: Kern-Microservice für Auftragsanlage, Statusverwaltung und Validierung.
+    properties:
+      owner: Team Order
+      lifecycle: Production
+      criticality: Hoch
+
+  - id: app_payment_service
+    name: Payment Service
+    type: ApplicationComponent
+    description: Kapselt die Anbindung an externe Zahlungsdienstleister.
+    properties:
+      owner: Team Billing
+      lifecycle: Production
+      criticality: Hoch
+
+  - id: app_svc_order_api
+    name: Order Management Service
+    type: ApplicationService
+    description: Stellt fachliche Auftragsfunktionen für nachgelagerte Prozesse bereit.
+    properties:
+      owner: Team Order
+
+  - id: app_data_order_db
+    name: Auftragsdaten
+    type: DataObject
+    description: Persistierte Bestell-, Positions- und Zahlungsstatusdaten.
+    properties:
+      classification: Vertraulich

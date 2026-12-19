@@ -1,0 +1,11 @@
+{
+  "yaml.schemas": {
+    "./schemas/elements.schema.json": "model/elements/*.yaml",
+    "./schemas/relationships.schema.json": "model/relationships.yaml",
+    "./schemas/view.schema.json": "views/*.yaml"
+  },
+  "yaml.validate": true,
+  "yaml.completion": true,
+  "yaml.hover": true,
+  "plantuml.render": "Local"
+}

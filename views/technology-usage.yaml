@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schemas/view.schema.json
+id: technology-usage
+name: Technology Usage View
+viewpoint: Technology Usage
+description: Abbildung der Applikationskomponenten auf die technische Infrastruktur.
+direction: top-to-bottom
+group_by_layer: true
+elements:
+  - app_order_service
+  - app_payment_service
+  - tech_node_k8s
+  - tech_artifact_order_img
+  - tech_svc_db
+  - tech_sw_postgres
+  - tech_node_db_server

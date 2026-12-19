@@ -1,0 +1,18 @@
+{
+  "name": "ArchiMate Model-as-Code",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21"
+    }
+  },
+  "postCreateCommand": "pip install -r requirements.txt && python tools/cli.py build --download-plantuml",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.vscode-yaml",
+        "jebbs.plantuml"
+      ]
+    }
+  }
+}

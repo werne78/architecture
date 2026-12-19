@@ -1,0 +1,9 @@
+# Metadaten des Gesamtmodells (u. a. für den ArchiMate Open Exchange Export)
+id: architektur_poc_model
+name: Bestellplattform – Softwarearchitektur (PoC)
+version: "0.1.0"
+language: de
+description: >
+  Beispiel-Architekturmodell nach ArchiMate 3.2 für den Model-as-Code PoC.
+  Dient als Single Source of Truth für Diagrammgenerierung (SVG/PNG) und
+  den Export im ArchiMate Open Exchange Format (z. B. für MID Innovator).
